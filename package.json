@@ -1,0 +1,12 @@
+{
+  "name": "strapped",
+  "private": true,
+  "type": "module",
+  "description": "Personal Polar H10 web app. No dependencies, no build step.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

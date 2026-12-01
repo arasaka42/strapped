@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>strapped</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem 1rem; max-width: 40rem; }
+    .ok { color: #1a7f37; } .bad { color: #cf222e; }
+  </style>
+</head>
+<body>
+  <h1>strapped</h1>
+  <p>Hello. This is the M0 page.</p>
+  <ul>
+    <li id="https">Secure context: checking…</li>
+    <li id="bt">Web Bluetooth: checking…</li>
+  </ul>
+  <script type="module">
+    const mark = (id, ok, text) => {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = ok ? 'ok' : 'bad';
+    };
+    mark('https', window.isSecureContext,
+      `Secure context: ${window.isSecureContext ? 'yes' : 'no'} (${location.protocol})`);
+    const bt = 'bluetooth' in navigator;
+    mark('bt', bt, `Web Bluetooth: ${bt ? 'available' : 'not available in this browser'}`);
+  </script>
+</body>
+</html>
