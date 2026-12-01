@@ -1,0 +1,7 @@
+# Personal recordings and health data never enter the repo
+private/
+
+# Diffs and logs written by review blocks
+scratch/
+
+node_modules/
