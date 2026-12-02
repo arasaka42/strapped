@@ -1,6 +1,6 @@
 # Decisions log
 
-> **Last updated:** 2026-12-03 · **Coverage:** D001 to D003
+> **Last updated:** 2026-12-03 · **Coverage:** D001 to D004
 
 Design decisions live in the "Polar H10 Build Plan" doc's Decisions table and are not repeated here. This log records build-time decisions and changes to that plan, each pointing at the doc section it amends.
 
@@ -22,3 +22,9 @@ Only decisions that are expensive to reverse get an ID. An ID is claimed by bein
 - **Amends:** plan doc, "Rules that apply to every milestone" ("Commits and pushes each get a gate"). The doc line itself still needs changing to match.
 - **Decision:** Claude commits, pushes to its own working branch and opens pull requests without a go-ahead, once the tests pass with `fail 0` and `skipped 0`. Merging into `main` stays the user's step, as do steps on the user's PC, live-device checks and plan changes. Force-pushes are never made. The user chose this on a decision card in the "Build M3 storage and CSV" thread.
 - **Why:** a prompt for every commit and push slowed the work without protecting anything; branch commits and pull requests are easy to undo, and the merge is the one step that reaches the live site.
+
+## D004 · One app shell with a view per page, and the Sessions page before M2 · 3 Dec 2026 (SGT)
+- **Amends:** plan doc, "Code layout" (`ui/`: "One page per feature") and "Milestones and gates" (milestone order); builds on D002.
+- **Decision:** the app is one top-level HTML page (`index.html`) with one view per page, switched by the URL hash (`#/live`, `#/sessions`; `ui/routes.js` lists them). Views are hidden, never torn down, so a Bluetooth link survives moving between pages. "One page per feature" now means one view and one `ui/` module per feature. The M1 live page became the Live view, and a Sessions view (list, CSV export per stream, CSV import as a new session, delete) is built now on M3's merged `store/` and `io/`, while the H10 is in transit. The user asked for a UI pass while the strap is in transit (3 Dec 2026, SGT).
+- **Why:** separate HTML pages would drop the Bluetooth link on every navigation, and later features (F1 live, F2 overnight) need the link to outlive a page change. Hash routing needs no server rules, so it works on GitHub Pages as written.
+- **Gate:** `node --test` with `fail 0`, `skipped 0`, including `test/routes.test.js` (one view per route in `index.html`, unique ids) and `test/session-import.test.js` (two-stream import round-trip, bad files named); plus a Chromium run with a fake strap: connect, move to Sessions and back with the link still streaming, import three CSVs, export each byte-identical, delete in two taps.
