@@ -1,6 +1,6 @@
 # state.md — last close handoff (repo-only, never mirrored)
 
-**Verify first:** `git fetch origin` and confirm `origin/main` is the "M3 storage close" commit, whose parent is `cdc8e0f` (the merge of the M3 code, PR #4). If it differs, trust nothing below until reconciled; another thread's close landing first is the likely reason.
+**Verify first:** `git fetch origin`, then `git log --oneline origin/main -- state.md` must list, as its newest entry, a commit whose subject starts "state.md: verify-first that works with any merge style" (a squash merge adds " (#N)"), and `git log --oneline --no-merges <that commit>..origin/main` must be empty. Anything else means another thread changed main since this close; trust nothing below until reconciled. (The check reads state.md's own history, so it holds whether the pull request was squashed or merged.)
 
 ## Latest close — Build M3 storage and CSV, 3 Dec 2026 (SGT)
 - Done: M3's device-free part, built before M2 while the H10 is in transit (D002). `store/chunks.js` (stream definitions, per-wall-clock-minute chunks, a gap starts a new chunk), `store/db.js` (IndexedDB sessions and chunks), `io/csv.js` (CSV export and import per stream). Tests use an in-memory IndexedDB kept inside `test/store.test.js`. The M3 round-trip on a synthetic 10-minute session gives identical arrays per stream; a dropped-row CSV fails as built, and so does a mutation that writes times to 3 decimals. At `2095266`, `node --test` gave 68 pass, `fail 0`, `skipped 0` on the user's Windows PC (Node 24.16.0).
