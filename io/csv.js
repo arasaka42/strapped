@@ -11,8 +11,17 @@
 // stream, a line with the wrong number of fields, or a value that is not a
 // number or does not fit the stream's typed array. Pure: no I/O; saving or
 // downloading the text is the caller's job.
+//
+// detectStream(text) names the stream whose header matches the text's first line,
+// or throws a RangeError listing the headers it accepts.
+// importSession(sessionId, type, files) reads files [{ name, text }], at most one
+// per stream, into { session, chunks }: the session is { id, type, start, end,
+// tags: [], notes, gaps: [] }, start and end being the first and last frame times
+// across all files. It throws a RangeError naming the file for a bad file, a
+// second file for the same stream, or when no file has a data row.
+// csvFileName(session, stream) is "strapped-<start, UTC>-<type>-<stream>.csv".
 
-import { streamSpec, chunkFrames, chunkTimes } from '../store/chunks.js';
+import { STREAMS, streamSpec, chunkFrames, chunkTimes } from '../store/chunks.js';
 
 export function csvHeader(stream) {
   const spec = streamSpec(stream);
@@ -68,4 +77,51 @@ export function importCsv(sessionId, stream, text) {
     }
   }
   return chunkFrames(sessionId, stream, times, values);
+}
+
+export function detectStream(text) {
+  const first = text.split(/\r?\n/, 1)[0];
+  const streams = Object.keys(STREAMS);
+  const found = streams.find((s) => csvHeader(s).join(',') === first);
+  if (!found) {
+    const accepted = streams.map((s) => `"${csvHeader(s).join(',')}"`).join(', ');
+    throw new RangeError(`line 1: header "${first}" is not a strapped CSV; expected one of ${accepted}`);
+  }
+  return found;
+}
+
+export function importSession(sessionId, type, files) {
+  const chunks = [];
+  const seen = new Map();
+  let start = Infinity;
+  let end = -Infinity;
+  for (const { name, text } of files) {
+    let stream;
+    let fileChunks;
+    try {
+      stream = detectStream(text);
+      fileChunks = importCsv(sessionId, stream, text);
+    } catch (err) {
+      throw new RangeError(`${name}: ${err.message}`);
+    }
+    if (seen.has(stream)) {
+      throw new RangeError(`${name}: a second ${stream} file (the first was ${seen.get(stream)}); import one file per stream`);
+    }
+    seen.set(stream, name);
+    for (const chunk of fileChunks) {
+      const times = chunkTimes(chunk);
+      start = Math.min(start, times[0]);
+      end = Math.max(end, times.at(-1));
+      chunks.push(chunk);
+    }
+  }
+  if (chunks.length === 0) throw new RangeError('No data rows in the chosen files');
+  const names = files.map((f) => f.name).join(', ');
+  const session = { id: sessionId, type, start, end, tags: [], notes: `Imported from ${names}`, gaps: [] };
+  return { session, chunks };
+}
+
+export function csvFileName(session, stream) {
+  const stamp = new Date(session.start).toISOString().slice(0, 19).replaceAll(':', '-');
+  return `strapped-${stamp}Z-${session.type}-${stream}.csv`;
 }

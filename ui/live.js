@@ -1,6 +1,8 @@
-// M1 live page: connect button, live HR, RR list and raw byte log.
-// Contract: wires DOM elements by id to ble/connect.js and ble/heart-rate.js.
-// Display only; no maths beyond formatting.
+// M1 live page: connect button, live HR, RR list and raw byte log, plus the
+// secure-context and Web Bluetooth checks.
+// Contract: wires DOM elements by id (in the "live" view of index.html) to
+// ble/connect.js and ble/heart-rate.js. Bluetooth starts only from the Connect
+// click. Display only; no maths beyond formatting.
 
 import { connectH10 } from '../ble/connect.js';
 import { parseHeartRate, rrTicksToMs } from '../ble/heart-rate.js';
@@ -17,6 +19,16 @@ const els = {
 
 let link = null;
 let notifications = 0;
+
+const mark = (id, ok, text) => {
+  const el = $(id);
+  el.textContent = text;
+  el.className = ok ? 'ok' : 'bad';
+};
+mark('https', window.isSecureContext,
+  `Secure context: ${window.isSecureContext ? 'yes' : 'no'} (${location.protocol})`);
+const hasBluetooth = 'bluetooth' in navigator;
+mark('bt', hasBluetooth, `Web Bluetooth: ${hasBluetooth ? 'available' : 'not available in this browser'}`);
 
 const time = (ms) => new Date(ms).toLocaleTimeString([], { hour12: false }) +
   '.' + String(ms % 1000).padStart(3, '0');
