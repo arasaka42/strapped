@@ -9,8 +9,8 @@ Canonical docs (the "Polar H10 Build Plan" doc, `README.md`, `docs/`) win over t
 Never state the current step, an ID range or a test count from memory. Read it.
 
 ## Operating mode
-- Supervised. Never commit or push unless told to in that message. Deploys and repository settings are never touched unprompted.
-- One logical step at a time, each ending at a gate.
+- Auto up to pull requests (D003). Commit, push to your own working branch and open a pull request without asking, once `node --test` shows `fail 0` and `skipped 0`. Merging into `main` is the user's step: it deploys to GitHub Pages. Never force-push. Deploys, repository settings, the plan doc and anything on the user's PC are never touched unprompted.
+- One logical step at a time; the gates that wait for the user are merges, steps on the user's PC, live-device checks and plan changes.
 - Stop and report when an instruction contradicts a file you can read.
 - Edge case not in the spec: plain version plus one line in your report. Don't handle it.
 - Report only what you did. No self-audit sections.
