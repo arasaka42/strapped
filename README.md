@@ -1,6 +1,6 @@
 # strapped
 
-> **Last updated:** 2026-12-02 · M0 closed (repo, tests, Pages live)
+> **Last updated:** 2026-12-03 · M1 code and M4's RR maths merged; M1 live gate waits for the H10
 > **Status:** current
 
 A personal web app that connects straight to a Polar H10 chest strap over Web Bluetooth, records its raw streams (HR and RR, ECG, accelerometer), and turns them into six tools: live biofeedback, overnight reference and device comparison, an ectopic-beat counter, morning and orthostatic checks, training tools, and personal experiments. One user, Chrome on Android and Windows, no server, no build step. It is not a medical device and never gives a diagnosis.

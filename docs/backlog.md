@@ -3,10 +3,21 @@
 Every edge case and idea raised at a thread close is recorded here with its verdict, KEEP and CUT both. Default **CUT**: **KEEP** only if it was observed in a real run or blocks the next milestone. CUT items are recorded here and nowhere else. The plan doc's own backlog table (rows from planning) stays in the doc.
 
 ## Work queue
-1. M1 connect, HR and RR: parser and its flag-case tests now; the live gate (Polar Beat match) when the H10 arrives.
-2. M2 onward per the plan doc.
+1. M1 live gate (HR within 1 bpm of Polar Beat) when the H10 arrives; M1's code is merged.
+2. M2 then M3 per the plan doc.
+3. M4's remaining part (ECG R-peaks, breathing, posture) once M2 and M3 give real recordings (D001). M4's RR part is merged.
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
+
+### Build M4 HRV maths, 3 Dec 2026 (SGT)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | The artifact correction flags beats on a clean, very steady series | Synthetic 140 bpm series in the NeuroKit2 reference, 3 Dec 2026; NeuroKit2 flags the same 5 beats | Real hard efforts show an artifact rate above 5%, which greys out F5's alpha1 windows | CUT |
+| 2 | RR intervals are rounded to whole ms before correction | `dsp/artifacts.js`, matching NeuroKit2's integer peaks | RMSSD from the H10's raw 1/1024 s values and from the corrected series differ by more than 1% on a real recording | CUT |
+| 3 | DFA alpha1 is NaN until a window holds more than 16 beats | `dsp/dfa.js` NaN test | The F5 live page shows a blank or broken value at the start of a session instead of "waiting" | CUT |
+| 4 | NeuroKit2's built-in alpha1 (`hrv_nonlinear`) uses boxes 4 to 11, but the plan uses 4 to 16 | Reading NeuroKit2 0.3.0's source, 3 Dec 2026 | Someone checks a value against `nk.hrv()` instead of `tools/nk-reference.py` and sees a false mismatch | CUT |
+| 5 | A file was edited through the shell despite AGENTS.md's rule | This thread, `tools/nk-reference.py` | A shell-routed edit truncates a file silently, and a diff reads it as a deliberate cut | KEEP: observed; lands in claude-kit as a hook that refuses shell writes |
+| 6 | A close block shown in chat left "where seen" and "what would make it bite" empty | User correction in this thread, 3 Dec 2026 | A CUT item can't be re-judged later because nothing says when it would matter | KEEP: observed; `test/backlog.test.js` fails on any empty cell |
 
 ### Build M0 repo and tooling, 2 Dec 2026 (SGT)
 | # | Item | Where seen | What would make it bite | Verdict |
