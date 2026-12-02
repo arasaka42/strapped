@@ -1,6 +1,6 @@
 # strapped
 
-> **Last updated:** 2026-12-03 · M1 code, M4's RR maths and M3's storage and CSV merged; M1 live gate waits for the H10
+> **Last updated:** 2026-12-03 · M1 code, M4's RR maths, M3's storage and CSV, and the app shell with a Sessions page built; M1 live gate waits for the H10
 > **Status:** current
 
 A personal web app that connects straight to a Polar H10 chest strap over Web Bluetooth, records its raw streams (HR and RR, ECG, accelerometer), and turns them into six tools: live biofeedback, overnight reference and device comparison, an ectopic-beat counter, morning and orthostatic checks, training tools, and personal experiments. One user, Chrome on Android and Windows, no server, no build step. It is not a medical device and never gives a diagnosis.
@@ -16,7 +16,7 @@ A personal web app that connects straight to a Polar H10 chest strap over Web Bl
 
 ## Run
 - Tests: `node --test` from the repo root (Node 22 or later). The last lines must show `fail 0` and `skipped 0`.
-- Local page: `node tools/serve.js`, then open http://localhost:8080/ in Chrome (Web Bluetooth needs HTTPS or localhost).
+- Local page: `node tools/serve.js`, then open http://localhost:8080/ in Chrome (Web Bluetooth needs HTTPS or localhost). Pages are views of `index.html` addressed by hash: `#/live` (default) and `#/sessions` (D004).
 - NeuroKit2 reference values (dev only, not needed to run tests): `python tools/nk-reference.py` with numpy, pandas and neurokit2 installed rewrites `test/fixtures/nk-reference.json`, which is committed and records the NeuroKit2 version that made it.
 
 ## Live environment

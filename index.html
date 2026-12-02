@@ -3,57 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>strapped</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 1.5rem 1rem; max-width: 40rem; }
-    .ok { color: #1a7f37; } .bad { color: #cf222e; }
-    button { font-size: 1.1rem; padding: 0.5rem 1rem; margin-right: 0.5rem; }
-    #hr { font-size: 4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .cols { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
-    ol { font-family: ui-monospace, monospace; font-size: 0.85rem; list-style: none; padding: 0;
-         margin: 0; max-height: 20rem; overflow-y: auto; }
-    h2 { font-size: 1rem; margin: 1rem 0 0.25rem; }
-  </style>
+  <link rel="stylesheet" href="ui/app.css">
 </head>
 <body>
-  <h1>strapped</h1>
-  <ul>
-    <li id="https">Secure context: checking…</li>
-    <li id="bt">Web Bluetooth: checking…</li>
-  </ul>
+  <header class="bar">
+    <span class="brand">strapped</span>
+    <nav id="nav" aria-label="Pages"></nav>
+  </header>
 
-  <p>
-    <button id="connect">Connect H10</button>
-    <button id="disconnect" disabled>Disconnect</button>
-  </p>
-  <p id="status">Not connected</p>
+  <main>
+    <section data-view="live" aria-labelledby="live-title">
+      <h1 id="live-title">Live</h1>
 
-  <div><span id="hr">--</span> bpm</div>
-  <p>Skin contact: <span id="contact">-</span> · Battery: <span id="battery">-</span> ·
-     Notifications: <span id="count">0</span></p>
+      <div class="card">
+        <div class="readout"><span id="hr">--</span><span class="unit">bpm</span></div>
+        <p id="status" class="status">Not connected</p>
+        <div class="actions">
+          <button id="connect" class="primary">Connect H10</button>
+          <button id="disconnect" disabled>Disconnect</button>
+        </div>
+        <dl class="facts">
+          <div><dt>Skin contact</dt><dd id="contact">-</dd></div>
+          <div><dt>Battery</dt><dd id="battery">-</dd></div>
+          <div><dt>Notifications</dt><dd id="count">0</dd></div>
+        </dl>
+      </div>
 
-  <div class="cols">
-    <section>
-      <h2>RR (newest first)</h2>
-      <ol id="rr"></ol>
+      <div class="cols">
+        <section class="card">
+          <h2>RR (newest first)</h2>
+          <ol id="rr" class="log"></ol>
+        </section>
+        <section class="card">
+          <h2>Raw bytes (newest first)</h2>
+          <ol id="log" class="log"></ol>
+        </section>
+      </div>
+
+      <ul class="checks">
+        <li id="https">Secure context: checking…</li>
+        <li id="bt">Web Bluetooth: checking…</li>
+      </ul>
     </section>
-    <section>
-      <h2>Raw bytes (newest first)</h2>
-      <ol id="log"></ol>
-    </section>
-  </div>
 
-  <script type="module">
-    const mark = (id, ok, text) => {
-      const el = document.getElementById(id);
-      el.textContent = text;
-      el.className = ok ? 'ok' : 'bad';
-    };
-    mark('https', window.isSecureContext,
-      `Secure context: ${window.isSecureContext ? 'yes' : 'no'} (${location.protocol})`);
-    const bt = 'bluetooth' in navigator;
-    mark('bt', bt, `Web Bluetooth: ${bt ? 'available' : 'not available in this browser'}`);
-  </script>
-  <script type="module" src="ui/live.js"></script>
+    <section data-view="sessions" aria-labelledby="sessions-title" hidden>
+      <h1 id="sessions-title">Sessions</h1>
+
+      <form id="import" class="card">
+        <h2>Import CSV</h2>
+        <p class="hint">One strapped CSV per stream (hr, rr, ecg, acc). The files chosen together become one new session.</p>
+        <div class="fields">
+          <label>Files <input id="import-files" type="file" accept=".csv,text/csv" multiple required></label>
+          <label>Type
+            <select id="import-type">
+              <option>live</option>
+              <option>overnight</option>
+              <option>morning</option>
+              <option>orthostatic</option>
+              <option>training</option>
+            </select>
+          </label>
+          <button id="import-go" class="primary">Import</button>
+        </div>
+      </form>
+
+      <p id="sessions-status" class="status" role="status"></p>
+      <ul id="sessions-list" class="sessions"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="ui/shell.js"></script>
 </body>
 </html>
