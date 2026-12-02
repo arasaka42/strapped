@@ -1,6 +1,6 @@
 # Decisions log
 
-> **Last updated:** 2026-12-03 · **Coverage:** D001 to D002
+> **Last updated:** 2026-12-03 · **Coverage:** D001 to D003
 
 Design decisions live in the "Polar H10 Build Plan" doc's Decisions table and are not repeated here. This log records build-time decisions and changes to that plan, each pointing at the doc section it amends.
 
@@ -17,3 +17,8 @@ Only decisions that are expensive to reverse get an ID. An ID is claimed by bein
 - **Decision:** while the H10 has not arrived, M3 is split. Its device-free part (IndexedDB sessions and per-minute chunks per stream in `store/`, CSV export and import per stream per session in `io/`) is built now and checked on a synthetic 10-minute session, with IndexedDB replaced by an in-memory stand-in in Node tests. Polar Sensor Logger import waits for real files, and the page-reload-mid-session check waits for a live session after M2. The user asked for the next thread to start while the strap is in transit.
 - **Why:** storage and CSV need no device; the logger import and the reload check can't be tested without real files and a live session.
 - **Gate:** the device-free part closes on the plan's M3 round-trip ("export then import of a 10-minute session gives identical arrays, per stream") plus a dropped-row CSV built to fail. M3 as a whole closes only when the logger import and the reload check also pass.
+
+## D003 · Claude commits, pushes and opens pull requests without asking · 3 Dec 2026 (SGT)
+- **Amends:** plan doc, "Rules that apply to every milestone" ("Commits and pushes each get a gate"). The doc line itself still needs changing to match.
+- **Decision:** Claude commits, pushes to its own working branch and opens pull requests without a go-ahead, once the tests pass with `fail 0` and `skipped 0`. Merging into `main` stays the user's step, as do steps on the user's PC, live-device checks and plan changes. Force-pushes are never made. The user chose this on a decision card in the "Build M3 storage and CSV" thread.
+- **Why:** a prompt for every commit and push slowed the work without protecting anything; branch commits and pull requests are easy to undo, and the merge is the one step that reaches the live site.
