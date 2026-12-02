@@ -4,10 +4,21 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 
 ## Work queue
 1. M1 live gate (HR within 1 bpm of Polar Beat) when the H10 arrives; M1's code is merged.
-2. M2 then M3 per the plan doc.
-3. M4's remaining part (ECG R-peaks, breathing, posture) once M2 and M3 give real recordings (D001). M4's RR part is merged.
+2. M2 per the plan doc.
+3. M3's remaining part (Polar Sensor Logger import, page-reload-mid-session check) once the strap gives real files and live sessions (D002). M3's storage and CSV are merged.
+4. M4's remaining part (ECG R-peaks, breathing, posture) once M2 and M3 give real recordings (D001). M4's RR part is merged.
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
+
+### Build M3 storage and CSV, 3 Dec 2026 (SGT)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | The round-trip gate's first version missed a lossy time format because the synthetic session started exactly on a minute | This thread: a scratch mutation writing times to 3 decimals still passed | A round-trip test built on round-number inputs passes a precision bug | KEEP: observed; `test/store.test.js` now starts on a fractional time and fails that mutation; the general lesson goes to claude-kit's backlog for the next skill batch |
+| 2 | The in-memory IndexedDB in tests never auto-commits a transaction the way the browser does when code awaits something outside it | `test/store.test.js` | A store method awaits non-database work mid-transaction and Chrome fails it while Node passes | CUT: M3's reload check runs on the real database |
+| 3 | ECG and accelerometer sample times come from the nominal rate and the wall clock, not the H10's own timestamps | `store/chunks.js` | M2 shows the real rate drifts from 130 or 200 Hz, so times slip by seconds over a night | CUT: M2 measures the rate |
+| 4 | The accelerometer rate is fixed at 200 Hz | `store/chunks.js` STREAMS | A feature records the accelerometer at 25, 50 or 100 Hz and its times are wrong | CUT |
+| 5 | CSV import does not strip the byte-order mark Excel writes for "CSV UTF-8" | `io/csv.js` | An exported CSV edited in Excel and re-imported is refused with a header error | CUT |
+| 6 | Requesting the user's review on a PR fails because PRs are opened under the user's own account | PR #4 | Nothing; assigning the PR still works | CUT |
 
 ### Build M4 HRV maths, 3 Dec 2026 (SGT)
 | # | Item | Where seen | What would make it bite | Verdict |
