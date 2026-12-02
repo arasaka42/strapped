@@ -17,6 +17,7 @@ A personal web app that connects straight to a Polar H10 chest strap over Web Bl
 ## Run
 - Tests: `node --test` from the repo root (Node 22 or later). The last lines must show `fail 0` and `skipped 0`.
 - Local page: `node tools/serve.js`, then open http://localhost:8080/ in Chrome (Web Bluetooth needs HTTPS or localhost).
+- NeuroKit2 reference values (dev only, not needed to run tests): `python tools/nk-reference.py` with numpy, pandas and neurokit2 installed rewrites `test/fixtures/nk-reference.json`, which is committed and records the NeuroKit2 version that made it.
 
 ## Live environment
 - Dev machine: Windows, PowerShell 7.7.0, Node v24.16.0, git 2.52.0, Chrome. Repo path: `C:\Users\chris\Desktop\Projects\strapped`.
