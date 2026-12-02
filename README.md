@@ -1,6 +1,6 @@
 # strapped
 
-> **Last updated:** 2026-12-02 · M0 repo and tooling
+> **Last updated:** 2026-12-02 · M0 closed (repo, tests, Pages live)
 > **Status:** current
 
 A personal web app that connects straight to a Polar H10 chest strap over Web Bluetooth, records its raw streams (HR and RR, ECG, accelerometer), and turns them into six tools: live biofeedback, overnight reference and device comparison, an ectopic-beat counter, morning and orthostatic checks, training tools, and personal experiments. One user, Chrome on Android and Windows, no server, no build step. It is not a medical device and never gives a diagnosis.
@@ -19,6 +19,6 @@ A personal web app that connects straight to a Polar H10 chest strap over Web Bl
 - Local page: any static server on `localhost` (Web Bluetooth needs HTTPS or localhost).
 
 ## Live environment
-- Dev machine: Windows, PowerShell 7.6, Chrome. Repo path: not yet recorded.
+- Dev machine: Windows, PowerShell 7.7.0, Node v24.16.0, git 2.52.0, Chrome. Repo path: `C:\Users\chris\Desktop\Projects\strapped`.
 - Use: Chrome on Android.
-- Hosting: GitHub Pages from `main`, `/(root)`, at https://arasaka42.github.io/strapped/ (pending the hosting choice in the M0 thread).
+- Hosting: GitHub Pages from `main`, `/(root)`, at https://arasaka42.github.io/strapped/. The repo is public because GitHub's free plan serves Pages only from public repos; no personal data ever enters it.
