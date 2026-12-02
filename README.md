@@ -16,7 +16,7 @@ A personal web app that connects straight to a Polar H10 chest strap over Web Bl
 
 ## Run
 - Tests: `node --test` from the repo root (Node 22 or later). The last lines must show `fail 0` and `skipped 0`.
-- Local page: any static server on `localhost` (Web Bluetooth needs HTTPS or localhost).
+- Local page: `node tools/serve.js`, then open http://localhost:8080/ in Chrome (Web Bluetooth needs HTTPS or localhost).
 
 ## Live environment
 - Dev machine: Windows, PowerShell 7.7.0, Node v24.16.0, git 2.52.0, Chrome. Repo path: `~\Desktop\Projects\strapped`.

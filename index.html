@@ -5,17 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>strapped</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem 1rem; max-width: 40rem; }
+    body { font-family: system-ui, sans-serif; margin: 1.5rem 1rem; max-width: 40rem; }
     .ok { color: #1a7f37; } .bad { color: #cf222e; }
+    button { font-size: 1.1rem; padding: 0.5rem 1rem; margin-right: 0.5rem; }
+    #hr { font-size: 4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cols { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
+    ol { font-family: ui-monospace, monospace; font-size: 0.85rem; list-style: none; padding: 0;
+         margin: 0; max-height: 20rem; overflow-y: auto; }
+    h2 { font-size: 1rem; margin: 1rem 0 0.25rem; }
   </style>
 </head>
 <body>
   <h1>strapped</h1>
-  <p>Hello. This is the M0 page.</p>
   <ul>
     <li id="https">Secure context: checking…</li>
     <li id="bt">Web Bluetooth: checking…</li>
   </ul>
+
+  <p>
+    <button id="connect">Connect H10</button>
+    <button id="disconnect" disabled>Disconnect</button>
+  </p>
+  <p id="status">Not connected</p>
+
+  <div><span id="hr">--</span> bpm</div>
+  <p>Skin contact: <span id="contact">-</span> · Battery: <span id="battery">-</span> ·
+     Notifications: <span id="count">0</span></p>
+
+  <div class="cols">
+    <section>
+      <h2>RR (newest first)</h2>
+      <ol id="rr"></ol>
+    </section>
+    <section>
+      <h2>Raw bytes (newest first)</h2>
+      <ol id="log"></ol>
+    </section>
+  </div>
+
   <script type="module">
     const mark = (id, ok, text) => {
       const el = document.getElementById(id);
@@ -27,5 +54,6 @@
     const bt = 'bluetooth' in navigator;
     mark('bt', bt, `Web Bluetooth: ${bt ? 'available' : 'not available in this browser'}`);
   </script>
+  <script type="module" src="ui/live.js"></script>
 </body>
 </html>
