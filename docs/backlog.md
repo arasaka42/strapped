@@ -4,11 +4,21 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 
 ## Work queue
 1. M1 live gate (HR within 1 bpm of Polar Beat) when the H10 arrives; M1's code is merged.
-2. M2 per the plan doc.
+2. M2's remaining part with the strap (D005): the M2 gate, the plan's "to confirm" items from real frames, a parser test against frames saved with the Live view's "Save raw frames" into `test/fixtures/private/`, and whether `store/chunks.js` takes device times (rows 3 and 4 of the M3 storage close). M2's device-free part is merged.
 3. M3's remaining part (Polar Sensor Logger import, page-reload-mid-session check) once the strap gives real files and live sessions (D002). M3's storage and CSV are merged, and so is the Sessions page that imports, exports and deletes them (D004); recording a live session from the Live view into the store belongs to this step.
 4. M4's remaining part (ECG R-peaks, breathing, posture) once M2 and M3 give real recordings (D001). M4's RR part is merged.
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
+
+### Build M2 ECG and accelerometer (device-free part), 4 Dec 2026 (UTC+8)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | A zero-width delta block decodes to repeated samples, while Polar's SDK decodes it to none | `ble/pmd.js` decodeDeltaFrames, compared with the SDK's `parseDeltaFramesAll` | The H10 sends compressed accelerometer frames containing such a block, so sample counts drift from the SDK's | CUT: captured frames show which frame type the H10 sends |
+| 2 | Status 6 ("already in that state") rejects a start as an error | `ble/connect.js` | A reconnect without a stop logs "did not start" while the stream is actually running | CUT: there is no reconnect yet |
+| 3 | A stream start that fails is not retried | `ui/streams.js` | The strap refuses the first start, and the user has to reconnect | CUT |
+| 4 | Streams start when skin contact is not reported | `ui/streams.js` | A strap without contact detection streams noise | CUT: the H10 reports contact |
+| 5 | Raw-frame capture stops at 5,000 frames | `ui/streams.js` CAPTURE_LIMIT | A fixture longer than about 10 minutes is needed | CUT |
+| 6 | The session's safety check refused `git commit` although D003 allows it | This thread, 4 Dec 2026; one decision card cleared it | Each thread stalls at the commit until the user taps | CUT: project memory records it |
 
 ### Build app shell and Sessions page, 3 Dec 2026 (UTC+8)
 | # | Item | Where seen | What would make it bite | Verdict |
