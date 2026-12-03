@@ -5,10 +5,17 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 ## Work queue
 1. M1 live gate (HR within 1 bpm of Polar Beat) when the H10 arrives; M1's code is merged.
 2. M2 per the plan doc.
-3. M3's remaining part (Polar Sensor Logger import, page-reload-mid-session check) once the strap gives real files and live sessions (D002). M3's storage and CSV are merged.
+3. M3's remaining part (Polar Sensor Logger import, page-reload-mid-session check) once the strap gives real files and live sessions (D002). M3's storage and CSV are merged, and so is the Sessions page that imports, exports and deletes them (D004); recording a live session from the Live view into the store belongs to this step.
 4. M4's remaining part (ECG R-peaks, breathing, posture) once M2 and M3 give real recordings (D001). M4's RR part is merged.
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
+
+### Build app shell and Sessions page, 3 Dec 2026 (UTC+8)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | CSV import writes the chunks and the session record in two separate transactions | `ui/sessions.js` import handler | Storage fills mid-import and leaves orphan chunks no session points to | CUT |
+| 2 | Export builds a whole stream's CSV as one string in memory | `ui/sessions.js` exportStream | Exporting a full night of ECG (about 3.7 million rows) crashes the Android tab | CUT |
+| 3 | Every session shows all four export buttons, even for streams it has no data for | Sessions list, Chromium check with a fake strap | Tapping one only says "no data"; mild confusion | CUT |
 
 ### Build M3 storage and CSV, 3 Dec 2026 (UTC+8)
 | # | Item | Where seen | What would make it bite | Verdict |
