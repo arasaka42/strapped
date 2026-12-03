@@ -1,11 +1,13 @@
 // M1 live page: connect button, live HR, RR list and raw byte log, plus the
 // secure-context and Web Bluetooth checks.
 // Contract: wires DOM elements by id (in the "live" view of index.html) to
-// ble/connect.js and ble/heart-rate.js. Bluetooth starts only from the Connect
+// ble/connect.js and ble/heart-rate.js, and hands skin contact and PMD frames to
+// ui/streams.js (ECG and accelerometer). Bluetooth starts only from the Connect
 // click. Display only; no maths beyond formatting.
 
 import { connectH10 } from '../ble/connect.js';
 import { parseHeartRate, rrTicksToMs } from '../ble/heart-rate.js';
+import * as streams from './streams.js';
 
 const RR_SHOWN = 30;
 const LOG_LINES = 200;
@@ -56,6 +58,7 @@ function onMeasurement(bytes, at) {
   }
   els.hr.textContent = String(m.hr);
   els.contact.textContent = m.contact === null ? 'not reported' : m.contact ? 'yes' : 'no';
+  streams.contact(m.contact);
   for (const ticks of m.rr) {
     prepend(els.rr, `${rrTicksToMs(ticks).toFixed(1)} ms  (${ticks})`, RR_SHOWN);
   }
@@ -67,6 +70,7 @@ function onBattery(percent) {
 
 function onDisconnect() {
   link = null;
+  streams.detach();
   setStatus('Disconnected');
   els.connect.disabled = false;
   els.disconnect.disabled = true;
@@ -77,7 +81,10 @@ els.connect.addEventListener('click', async () => {
   els.connect.disabled = true;
   setStatus('Choose the strap…');
   try {
-    link = await connectH10(navigator.bluetooth, { onMeasurement, onBattery, onDisconnect });
+    link = await connectH10(navigator.bluetooth, {
+      onMeasurement, onBattery, onDisconnect, onPmdFrame: streams.frame,
+    });
+    streams.attach(link);
     setStatus(`Connected to ${link.name}`);
     els.disconnect.disabled = false;
   } catch (err) {
