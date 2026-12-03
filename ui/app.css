@@ -115,6 +115,14 @@ button.danger { color: var(--bad); }
   overflow-wrap: anywhere;
 }
 
+.trace { display: block; width: 100%; height: 10rem; }
+.streams { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; margin-top: 0.5rem; }
+.streams th, .streams td { text-align: left; padding: 0.35rem 0.5rem 0.35rem 0; border-bottom: 1px solid var(--line); }
+.streams thead th { color: var(--muted); font-weight: 500; }
+.log.short { max-height: 9rem; }
+.gap { margin-top: 1rem; }
+.table-wrap { overflow-x: auto; }
+
 .checks { list-style: none; padding: 0; font-size: 0.85rem; }
 
 .ok { color: var(--ok); }

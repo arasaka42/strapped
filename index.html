@@ -31,6 +31,29 @@
         </dl>
       </div>
 
+      <section class="card">
+        <h2>ECG</h2>
+        <canvas id="ecg-trace" class="trace" aria-label="Live ECG, last 5 seconds"></canvas>
+        <p id="pmd-status" class="status">Streams start once the strap reports skin contact.</p>
+        <div class="table-wrap"><table class="streams">
+          <thead><tr><th>Stream</th><th>Frame type</th><th>Samples, last 60 s</th><th>Device rate</th><th>Timestamps</th></tr></thead>
+          <tbody>
+            <tr><th>ECG</th><td id="ecg-type">-</td><td id="ecg-count">0</td><td id="ecg-rate">-</td><td id="ecg-order">-</td></tr>
+            <tr><th>Accelerometer</th><td id="acc-type">-</td><td id="acc-count">0</td><td id="acc-rate">-</td><td id="acc-order">-</td></tr>
+          </tbody>
+        </table></div>
+        <dl class="facts">
+          <div><dt>Accelerometer x, y, z (mG)</dt><dd id="acc-xyz">-</dd></div>
+          <div><dt>Magnitude (mG)</dt><dd id="acc-mag">-</dd></div>
+          <div><dt>Frames saved for capture</dt><dd id="capture-count">0</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="capture-save" disabled>Save raw frames</button>
+        </div>
+        <h2 class="gap">Stream log (newest first)</h2>
+        <ol id="pmd-log" class="log short"></ol>
+      </section>
+
       <div class="cols">
         <section class="card">
           <h2>RR (newest first)</h2>
