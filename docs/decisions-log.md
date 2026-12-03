@@ -19,7 +19,7 @@ Only decisions that are expensive to reverse get an ID. An ID is claimed by bein
 - **Gate:** the device-free part closes on the plan's M3 round-trip ("export then import of a 10-minute session gives identical arrays, per stream") plus a dropped-row CSV built to fail. M3 as a whole closes only when the logger import and the reload check also pass.
 
 ## D003 · Claude commits, pushes and opens pull requests without asking · 3 Dec 2026 (UTC+8)
-- **Amends:** plan doc, "Rules that apply to every milestone" ("Commits and pushes each get a gate"). The doc line itself still needs changing to match.
+- **Amends:** plan doc, "Rules that apply to every milestone" ("Commits and pushes each get a gate"). The doc line was changed to match on 4 Dec 2026 (UTC+8), with the user's OK.
 - **Decision:** Claude commits, pushes to its own working branch and opens pull requests without a go-ahead, once the tests pass with `fail 0` and `skipped 0`. Merging into `main` stays the user's step, as do steps on the user's PC, live-device checks and plan changes. Force-pushes are never made. The user chose this on a decision card in the "Build M3 storage and CSV" thread.
 - **Why:** a prompt for every commit and push slowed the work without protecting anything; branch commits and pull requests are easy to undo, and the merge is the one step that reaches the live site.
 
