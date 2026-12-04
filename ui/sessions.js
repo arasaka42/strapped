@@ -1,5 +1,5 @@
-// Sessions page: list saved sessions, export each stream as CSV, import CSV files
-// as a new session, delete a session.
+// Sessions page: list saved sessions, export each stream as CSV, import strapped
+// CSVs or Polar Sensor Logger files as a new session, delete a session.
 //
 // Contract: wires DOM elements by id (in the "sessions" view of index.html) to
 // store/db.js and io/csv.js. show() reloads the list. The store is opened on the
@@ -119,7 +119,7 @@ export async function show() {
   sessions.sort((a, b) => b.start - a.start);
   els.list.replaceChildren(...sessions.map(sessionItem));
   if (sessions.length === 0) {
-    els.list.append(el('li', { className: 'empty muted', textContent: 'No sessions saved yet. Import CSV files above to add one.' }));
+    els.list.append(el('li', { className: 'empty muted', textContent: 'No sessions saved yet. Import files above to add one.' }));
   }
 }
 
