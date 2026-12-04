@@ -15,13 +15,15 @@
 // detectStream(text) names the stream whose header matches the text's first line,
 // or throws a RangeError listing the headers it accepts.
 // importSession(sessionId, type, files) reads files [{ name, text }], at most one
-// per stream, into { session, chunks }: the session is { id, type, start, end,
+// per stream, into { session, chunks }. Each file is a strapped CSV or a Polar
+// Sensor Logger file (io/polar-logger.js), told apart by its first line. The session is { id, type, start, end,
 // tags: [], notes, gaps: [] }, start and end being the first and last frame times
 // across all files. It throws a RangeError naming the file for a bad file, a
 // second file for the same stream, or when no file has a data row.
 // csvFileName(session, stream) is "strapped-<start, UTC>-<type>-<stream>.csv".
 
 import { STREAMS, streamSpec, chunkFrames, chunkTimes } from '../store/chunks.js';
+import { loggerStream, importLogger } from './polar-logger.js';
 
 export function csvHeader(stream) {
   const spec = streamSpec(stream);
@@ -99,8 +101,9 @@ export function importSession(sessionId, type, files) {
     let stream;
     let fileChunks;
     try {
-      stream = detectStream(text);
-      fileChunks = importCsv(sessionId, stream, text);
+      const logger = loggerStream(text);
+      stream = logger ?? detectStream(text);
+      fileChunks = logger ? importLogger(sessionId, text) : importCsv(sessionId, stream, text);
     } catch (err) {
       throw new RangeError(`${name}: ${err.message}`);
     }
