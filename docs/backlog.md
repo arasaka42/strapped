@@ -10,6 +10,16 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
 
+### Build Polar Sensor Logger import, 5 Dec 2026 (UTC+8)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | Phone times are read in the browser's time zone; the logger's files carry no zone | `io/polar-logger.js` phoneTime | A file recorded in another zone, or across a daylight-saving change, imports shifted by hours | CUT: the user's time zone has no DST; a UTC offset picker on the import form is the fix if travel files appear |
+| 2 | Each ECG or ACC file is anchored at its own first phone time, so separate files can be offset by Bluetooth delay | `io/polar-logger.js` | M4's 10 ms beat match is run on logger files instead of live data | CUT |
+| 3 | ACC is assumed to be 200 Hz | `store/chunks.js` STREAMS, used by the import | The logger's ACC is set to 25, 50 or 100 Hz, so every frame starts a new chunk with wrong times | CUT: same as row 4 of the M3 storage close |
+| 4 | Only header strings seen in public files are accepted; no real ACC export was found | D006 sources | The user's app version writes different column names | CUT: the private-fixture test with the user's own files settles it |
+| 5 | Nothing checks that files imported together come from one recording | Sessions import | Files from two recordings merge into one long session | CUT |
+| 6 | A planted-bug run ran out of memory in a `deepEqual` diff over thousands of chunks instead of failing cleanly | This thread, the scratch mutation run | A real regression crashes the test runner instead of naming the failure | KEEP: observed; `test/polar-logger.test.js` compares chunk counts before `deepEqual`; the lesson goes to claude-kit's backlog |
+
 ### Build M2 ECG and accelerometer (device-free part), 4 Dec 2026 (UTC+8)
 | # | Item | Where seen | What would make it bite | Verdict |
 |---|---|---|---|---|
