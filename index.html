@@ -75,10 +75,10 @@
       <h1 id="sessions-title">Sessions</h1>
 
       <form id="import" class="card">
-        <h2>Import CSV</h2>
-        <p class="hint">One strapped CSV per stream (hr, rr, ecg, acc). The files chosen together become one new session.</p>
+        <h2>Import files</h2>
+        <p class="hint">One file per stream (hr, rr, ecg, acc): strapped CSVs, or Polar Sensor Logger's HR, RR, ECG and ACC .txt files. The files chosen together become one new session. Logger times are read in this device's time zone.</p>
         <div class="fields">
-          <label>Files <input id="import-files" type="file" accept=".csv,text/csv" multiple required></label>
+          <label>Files <input id="import-files" type="file" accept=".csv,.txt,text/csv,text/plain" multiple required></label>
           <label>Type
             <select id="import-type">
               <option>live</option>
