@@ -10,6 +10,18 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
 
+### Build M4 ECG, breathing and posture (synthetic signals), 6 Dec 2026 (UTC+8)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | The beat check needs the H10's RR placed on the ECG's clock, and nothing does that yet | `dsp/rpeaks.js` beatAgreement contract | The real ECG gate runs and every interval mismatches | KEEP: the M4 ECG gate on a real recording needs it; build it in that step |
+| 2 | R waves are assumed to point up | `dsp/rpeaks.js` rPeaks locate step | The H10's lead shows R pointing down, so beats land on the wrong wave | CUT: a captured ECG shows the polarity |
+| 3 | The accelerometer axes are assumed (`H10_AXES`: up = -X, forward = +Z, left = +Y) | `dsp/posture.js`, D007 | Postures come out wrong | CUT: the scripted posture session is in the work queue |
+| 4 | An upside-down reading is classed as lying | `dsp/posture.js` | The strap is worn upside down, so standing reads as lying | CUT |
+| 5 | The 250 ms refractory period caps detection at 240 bpm | `dsp/rpeaks.js` REFRACTORY_S | Heart rate goes above 240 | CUT |
+| 6 | Removing detrending or the Hann window broke no test | Scratch planted-bug run on `dsp/breathing.js`, this thread | A refactor drops them, and a minute with posture drift reads the wrong rate | CUT |
+| 7 | A breathing rate is reported even for noise; peakShare is not thresholded | `dsp/breathing.js` | The Live view shows a made-up rate during movement | CUT: until the Live view shows breathing |
+| 8 | A test file was edited through the shell (a Python one-liner) despite AGENTS.md; the kit's guard hook does not run in cloud project threads | This thread, `test/rpeaks.test.js`; caught by the agent, not a check | A shell-routed edit truncates a file silently and the diff reads as a deliberate cut | KEEP: observed a second time; recurrence goes to claude-kit's backlog |
+
 ### Build Polar Sensor Logger import, 5 Dec 2026 (UTC+8)
 | # | Item | Where seen | What would make it bite | Verdict |
 |---|---|---|---|---|
