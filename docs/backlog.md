@@ -6,7 +6,7 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 1. M1 live gate (HR within 1 bpm of Polar Beat) when the H10 arrives; M1's code is merged.
 2. M2's remaining part with the strap (D005): the M2 gate, the plan's "to confirm" items from real frames, a parser test against frames saved with the Live view's "Save raw frames" into `test/fixtures/private/`, and whether `store/chunks.js` takes device times (rows 3 and 4 of the M3 storage close). M2's device-free part is merged.
 3. M3's remaining part once the strap gives real files and live sessions (D002, D006): export HR, RR, ECG and ACC from Polar Sensor Logger on the user's phone into `test/fixtures/private/` and add a test that imports them, and the page-reload-mid-session check. M3's storage and CSV are merged, and so is the Sessions page that imports, exports and deletes them (D004); the logger import itself is built from public files (D006). Recording a live session from the Live view into the store belongs to this step.
-4. M4's remaining part (ECG R-peaks, breathing, posture) once M2 and M3 give real recordings (D001). M4's RR part is merged.
+4. M4's real-signal checks once M2 and M3 give real recordings (D001, D007): the ECG gate (R-peaks within 10 ms of the H10's RR for at least 99% of beats) on a captured ECG, breathing rate against a paced timer, and a scripted sit, lie and stand session that confirms `H10_AXES`. M4's RR part, and its R-peak, breathing and posture maths on synthetic signals, are built.
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
 
