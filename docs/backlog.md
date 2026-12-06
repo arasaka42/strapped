@@ -10,6 +10,14 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
 
+### Check the code against the new skills, 6 Dec 2026 (UTC+8)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | The kit's `check_block.ps1` passed `m4-check` although its `Set-Clipboard` was not in a `finally`, so a failed fetch copied nothing | This thread, checking `m4/m4-check.ps1.txt` against the powershell-blocks skill | A failed gate prints an error and leaves the clipboard empty or stale, and a stale paste reads as the result | KEEP: observed; `tools/check-block.ps1` copies in a `finally`; the checker gap goes to claude-kit's backlog |
+| 2 | UI screens are checked by hand-made screenshots; no committed script drives the app | M1, app shell and M2 screenshots in the project files | A UI change breaks a page and no test opens it | CUT |
+| 3 | The boundary checks read imports and globals with regular expressions, not a parser | `test/contracts.test.js` | A `require`, an `eval` or a global reached through `globalThis[name]` slips past | CUT |
+| 4 | `tools/check-block.ps1` is checked by the kit's checker and a paste-mode stub run, not by a committed test | This thread | The template is edited and breaks only on the user's PC | CUT: the runbook says to re-check it whenever it changes |
+
 ### Build M4 ECG, breathing and posture (synthetic signals), 6 Dec 2026 (UTC+8)
 | # | Item | Where seen | What would make it bite | Verdict |
 |---|---|---|---|---|

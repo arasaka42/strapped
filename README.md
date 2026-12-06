@@ -15,7 +15,7 @@ A personal web app that connects straight to a Polar H10 chest strap over Web Bl
 - `state.md` (repo root, not mirrored): the last close's handoff.
 
 ## Run
-- Tests: `node --test` from the repo root (Node 22 or later). The last lines must show `fail 0` and `skipped 0`.
+- Tests: `node --test` from the repo root (Node 22 or later). The last lines must show `fail 0` and `skipped 0`; `node tools/check.js` runs them and gives that verdict, and GitHub Actions runs it on every pull request.
 - Local page: `node tools/serve.js`, then open http://localhost:8080/ in Chrome (Web Bluetooth needs HTTPS or localhost). Pages are views of `index.html` addressed by hash: `#/live` (default) and `#/sessions` (D004).
 - NeuroKit2 reference values (dev only, not needed to run tests): `python tools/nk-reference.py` with numpy, pandas and neurokit2 installed rewrites `test/fixtures/nk-reference.json`, which is committed and records the NeuroKit2 version that made it.
 
