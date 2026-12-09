@@ -49,6 +49,8 @@ Never state the current step, an ID range or a test count from memory. Read it.
 - No credentials exist in this project. If one ever appears, it never enters the repo. [judgment]
 - Personal recordings and health data never enter the repo. [judgment]
 - Anything under a `private/` folder is git-ignored. [enforced: contracts.test.js]
+- The repo is public, so no file, commit message or commit identity holds the user's email, a home-folder path or a named time zone. Commits use the GitHub noreply address; paths are written from `~` or `$HOME`; times are UTC or an offset such as UTC+8. [enforced: privacy.test.js]
+- Other personal details (the user's name, where they live, their health data) stay out of the repo, and the privacy test's patterns stay generic so that the test names none of them. [judgment]
 
 ## Project-specific contracts
 - Plain HTML and JavaScript ES modules. No framework, no build step; every file runs as written. [judgment]
