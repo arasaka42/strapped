@@ -17,6 +17,8 @@ jobs:
         node: [22, 24]
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # test/privacy.test.js reads every commit's identity
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}

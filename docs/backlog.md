@@ -10,6 +10,14 @@ Every edge case and idea raised at a thread close is recorded here with its verd
 
 ## Closes (one table per thread close, newest on top; rows are never edited after their close)
 
+### Check whether exposed email was archived, 10 Dec 2026 (UTC+8)
+| # | Item | Where seen | What would make it bite | Verdict |
+|---|---|---|---|---|
+| 1 | The private claude-kit repo still has the user's private email on 17 merge commits | claude-kit's commit history, this thread | The kit is made public or shared | KEEP: rewrite it the same way (D008) before it goes public |
+| 2 | The Wayback Machine was not checked | The browser needed the user's OK for archive.org | A snapshot caught a commit's raw patch page while the repo was public | CUT |
+| 3 | `test/privacy.test.js` cannot catch a city, country or name written in plain words | The manual scan in this thread found a country and a username | A doc names where the user lives | CUT: the AGENTS.md judgment rule and the project instructions cover it |
+| 4 | Docs cite commit IDs from the deleted repo, which now lead nowhere | `state.md` and `docs/decisions-log.md` after the rewrite | A thread tries to look up an old commit ID | Resolved: D008 says IDs cited before it are from the deleted repo |
+
 ### Check the code against the new skills, 6 Dec 2026 (UTC+8)
 | # | Item | Where seen | What would make it bite | Verdict |
 |---|---|---|---|---|
